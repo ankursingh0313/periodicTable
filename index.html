@@ -3,1399 +3,202 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>
-      Periodic Table (Standard Layout)@ankursingh0313&&@amansing7999
-    </title>
+    <title>Interactive Periodic Table — Standard Layout</title>
+    <meta
+      name="description"
+      content="An interactive standard-layout periodic table with all 119 elements, search, category filtering, chemical properties, element photography, and 3D Bohr models."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d4ed8'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-size='16' font-weight='700' fill='%23ffffff'%3EPt%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
     <script
       type="module"
       src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"
     ></script>
-    <script src="./db.js"></script>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="title-container">
-      <div class="title">Periodic Table (Standard Layout)</div>
-      <div class="author">
-        <a href="https://github.com/ankursingh0313">@ankursingh0313</a> &&
-        <a href="https://github.com/aman-SINGH7999">@aman-SINGH7999</a>
-      </div>
-    </div>
-    <div id="periodicTable"></div>
-    <hr />
-    <div class="h details">
-      <div class="d-name"></div>
-      <div class="d-visuals">
-        <div class="d-v">
-          <img id="d-image" class="d-image" src="" alt="" />
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="title-group">
+          <h1 class="site-title">Periodic Table</h1>
+          <p class="site-subtitle">
+            Standard 18-column layout &middot; 118 confirmed elements + Uue (119)
+          </p>
         </div>
-        <div class="d-v">
-          <model-viewer
-            id="d-model"
-            class="d-model"
-            src=""
-            shadow-intensity="1"
-            camera-controls
-            touch-action="pan-y"
-            field-of-view="20deg"
-            camera-orbit="0deg 50deg 1.5m"
-          ></model-viewer>
-        </div>
+        <p class="credits">
+          By
+          <a
+            href="https://github.com/ankursingh0313"
+            target="_blank"
+            rel="noopener noreferrer"
+            >@ankursingh0313</a
+          >
+          &amp;
+          <a
+            href="https://github.com/aman-SINGH7999"
+            target="_blank"
+            rel="noopener noreferrer"
+            >@aman-SINGH7999</a
+          >
+        </p>
       </div>
-      <div class="d-info"></div>
-    </div>
-    <!-- JSON Data: all 118 elements with standard layout positions -->
-    <script id="elementData" type="application/json">
-      {
-        "elements": [
-          {
-            "number": 1,
-            "symbol": "H",
-            "name": "Hydrogen",
-            "atomic_mass": 1.008,
-            "xpos": 1,
-            "ypos": 1,
-            "props": ["reactive_non-metals"]
-          },
-          {
-            "number": 2,
-            "symbol": "He",
-            "name": "Helium",
-            "atomic_mass": 4.0026,
-            "xpos": 18,
-            "ypos": 1,
-            "props": ["noble_gases"]
-          },
-          {
-            "number": 3,
-            "symbol": "Li",
-            "name": "Lithium",
-            "atomic_mass": 6.94,
-            "xpos": 1,
-            "ypos": 2,
-            "props": ["alkali_metals"]
-          },
-          {
-            "number": 4,
-            "symbol": "Be",
-            "name": "Beryllium",
-            "atomic_mass": 9.0122,
-            "xpos": 2,
-            "ypos": 2,
-            "props": ["alkaline_earth_metals"]
-          },
-          {
-            "number": 5,
-            "symbol": "B",
-            "name": "Boron",
-            "atomic_mass": 10.81,
-            "xpos": 13,
-            "ypos": 2,
-            "props": ["metalloids"]
-          },
-          {
-            "number": 6,
-            "symbol": "C",
-            "name": "Carbon",
-            "atomic_mass": 12.011,
-            "xpos": 14,
-            "ypos": 2,
-            "props": ["reactive_non-metals"]
-          },
-          {
-            "number": 7,
-            "symbol": "N",
-            "name": "Nitrogen",
-            "atomic_mass": 14.007,
-            "xpos": 15,
-            "ypos": 2,
-            "props": ["reactive_non-metals"]
-          },
-          {
-            "number": 8,
-            "symbol": "O",
-            "name": "Oxygen",
-            "atomic_mass": 15.999,
-            "xpos": 16,
-            "ypos": 2,
-            "props": ["reactive_non-metals"]
-          },
-          {
-            "number": 9,
-            "symbol": "F",
-            "name": "Fluorine",
-            "atomic_mass": 18.998,
-            "xpos": 17,
-            "ypos": 2,
-            "props": ["reactive_non-metals"]
-          },
-          {
-            "number": 10,
-            "symbol": "Ne",
-            "name": "Neon",
-            "atomic_mass": 20.18,
-            "xpos": 18,
-            "ypos": 2,
-            "props": ["noble_gases"]
-          },
-          {
-            "number": 11,
-            "symbol": "Na",
-            "name": "Sodium",
-            "atomic_mass": 22.98977,
-            "xpos": 1,
-            "ypos": 3,
-            "props": ["alkali_metals"]
-          },
-          {
-            "number": 12,
-            "symbol": "Mg",
-            "name": "Magnesium",
-            "atomic_mass": 24.305,
-            "xpos": 2,
-            "ypos": 3,
-            "props": ["alkaline_earth_metals"]
-          },
-          {
-            "number": 13,
-            "symbol": "Al",
-            "name": "Aluminium",
-            "atomic_mass": 26.98154,
-            "xpos": 13,
-            "ypos": 3,
-            "props": ["post-transition_metals"]
-          },
-          {
-            "number": 14,
-            "symbol": "Si",
-            "name": "Silicon",
-            "atomic_mass": 28.085,
-            "xpos": 14,
-            "ypos": 3,
-            "props": ["metalloids"]
-          },
-          {
-            "number": 15,
-            "symbol": "P",
-            "name": "Phosphorus",
-            "atomic_mass": 30.97376,
-            "xpos": 15,
-            "ypos": 3,
-            "props": ["reactive_non-metals"]
-          },
-          {
-            "number": 16,
-            "symbol": "S",
-            "name": "Sulfur",
-            "atomic_mass": 32.06,
-            "xpos": 16,
-            "ypos": 3,
-            "props": ["reactive_non-metals"]
-          },
-          {
-            "number": 17,
-            "symbol": "Cl",
-            "name": "Chlorine",
-            "atomic_mass": 35.45,
-            "xpos": 17,
-            "ypos": 3,
-            "props": ["reactive_non-metals"]
-          },
-          {
-            "number": 18,
-            "symbol": "Ar",
-            "name": "Argon",
-            "atomic_mass": 39.9481,
-            "xpos": 18,
-            "ypos": 3,
-            "props": ["noble_gases"]
-          },
-          {
-            "number": 19,
-            "symbol": "K",
-            "name": "Potassium",
-            "atomic_mass": 39.0983,
-            "xpos": 1,
-            "ypos": 4,
-            "props": ["alkali_metals"]
-          },
-          {
-            "number": 20,
-            "symbol": "Ca",
-            "name": "Calcium",
-            "atomic_mass": 40.0784,
-            "xpos": 2,
-            "ypos": 4,
-            "props": ["alkaline_earth_metals"]
-          },
-          {
-            "number": 21,
-            "symbol": "Sc",
-            "name": "Scandium",
-            "atomic_mass": 44.9559,
-            "xpos": 3,
-            "ypos": 4,
-            "props": ["transition_metals"]
-          },
-          {
-            "number": 22,
-            "symbol": "Ti",
-            "name": "Titanium",
-            "atomic_mass": 47.867,
-            "xpos": 4,
-            "ypos": 4,
-            "props": ["transition_metals"]
-          },
-          {
-            "number": 23,
-            "symbol": "V",
-            "name": "Vanadium",
-            "atomic_mass": 50.9415,
-            "xpos": 5,
-            "ypos": 4,
-            "props": ["transition_metals"]
-          },
-          {
-            "number": 24,
-            "symbol": "Cr",
-            "name": "Chromium",
-            "atomic_mass": 51.996,
-            "xpos": 6,
-            "ypos": 4,
-            "props": ["transition_metals"]
-          },
-          {
-            "number": 25,
-            "symbol": "Mn",
-            "name": "Manganese",
-            "atomic_mass": 54.938,
-            "xpos": 7,
-            "ypos": 4,
-            "props": ["transition_metals"]
-          },
-          {
-            "number": 26,
-            "symbol": "Fe",
-            "name": "Iron",
-            "atomic_mass": 55.845,
-            "xpos": 8,
-            "ypos": 4,
-            "props": ["transition_metals"]
-          },
-          {
-            "number": 27,
-            "symbol": "Co",
-            "name": "Cobalt",
-            "atomic_mass": 58.933,
-            "xpos": 9,
-            "ypos": 4,
-            "props": ["transition_metals"]
-          },
-          {
-            "number": 28,
-            "symbol": "Ni",
-            "name": "Nickel",
-            "atomic_mass": 58.6934,
-            "xpos": 10,
-            "ypos": 4,
-            "props": ["transition_metals"]
-          },
-          {
-            "number": 29,
-            "symbol": "Cu",
-            "name": "Copper",
-            "atomic_mass": 63.546,
-            "xpos": 11,
-            "ypos": 4,
-            "props": ["transition_metals"]
-          },
-          {
-            "number": 30,
-            "symbol": "Zn",
-            "name": "Zinc",
-            "atomic_mass": 65.38,
-            "xpos": 12,
-            "ypos": 4,
-            "props": ["transition_metals"]
-          },
-          {
-            "number": 31,
-            "symbol": "Ga",
-            "name": "Gallium",
-            "atomic_mass": 69.723,
-            "xpos": 13,
-            "ypos": 4,
-            "props": ["post-transition_metals"]
-          },
-          {
-            "number": 32,
-            "symbol": "Ge",
-            "name": "Germanium",
-            "atomic_mass": 72.63,
-            "xpos": 14,
-            "ypos": 4,
-            "props": ["metalloids"]
-          },
-          {
-            "number": 33,
-            "symbol": "As",
-            "name": "Arsenic",
-            "atomic_mass": 74.9216,
-            "xpos": 15,
-            "ypos": 4,
-            "props": ["metalloids"]
-          },
-          {
-            "number": 34,
-            "symbol": "Se",
-            "name": "Selenium",
-            "atomic_mass": 78.971,
-            "xpos": 16,
-            "ypos": 4,
-            "props": ["reactive_non-metals"]
-          },
-          {
-            "number": 35,
-            "symbol": "Br",
-            "name": "Bromine",
-            "atomic_mass": 79.904,
-            "xpos": 17,
-            "ypos": 4,
-            "props": ["reactive_non-metals"]
-          },
-          {
-            "number": 36,
-            "symbol": "Kr",
-            "name": "Krypton",
-            "atomic_mass": 83.798,
-            "xpos": 18,
-            "ypos": 4,
-            "props": ["noble_gases"]
-          },
-          {
-            "number": 37,
-            "symbol": "Rb",
-            "name": "Rubidium",
-            "atomic_mass": 85.4678,
-            "xpos": 1,
-            "ypos": 5,
-            "props": ["alkali_metals"]
-          },
-          {
-            "number": 38,
-            "symbol": "Sr",
-            "name": "Strontium",
-            "atomic_mass": 87.62,
-            "xpos": 2,
-            "ypos": 5,
-            "props": ["alkaline_earth_metals"]
-          },
-          {
-            "number": 39,
-            "symbol": "Y",
-            "name": "Yttrium",
-            "atomic_mass": 88.9058,
-            "xpos": 3,
-            "ypos": 5,
-            "props": ["transition_metals"]
-          },
-          {
-            "number": 40,
-            "symbol": "Zr",
-            "name": "Zirconium",
-            "atomic_mass": 91.224,
-            "xpos": 4,
-            "ypos": 5,
-            "props": ["transition_metals"]
-          },
-          {
-            "number": 41,
-            "symbol": "Nb",
-            "name": "Niobium",
-            "atomic_mass": 92.906,
-            "xpos": 5,
-            "ypos": 5,
-            "props": ["transition_metals"]
-          },
-          {
-            "number": 42,
-            "symbol": "Mo",
-            "name": "Molybdenum",
-            "atomic_mass": 95.95,
-            "xpos": 6,
-            "ypos": 5,
-            "props": ["transition_metals"]
-          },
-          {
-            "number": 43,
-            "symbol": "Tc",
-            "name": "Technetium",
-            "atomic_mass": 98,
-            "xpos": 7,
-            "ypos": 5,
-            "props": ["transition_metals"]
-          },
-          {
-            "number": 44,
-            "symbol": "Ru",
-            "name": "Ruthenium",
-            "atomic_mass": 101.07,
-            "xpos": 8,
-            "ypos": 5,
-            "props": ["transition_metals"]
-          },
-          {
-            "number": 45,
-            "symbol": "Rh",
-            "name": "Rhodium",
-            "atomic_mass": 102.91,
-            "xpos": 9,
-            "ypos": 5,
-            "props": ["transition_metals"]
-          },
-          {
-            "number": 46,
-            "symbol": "Pd",
-            "name": "Palladium",
-            "atomic_mass": 106.42,
-            "xpos": 10,
-            "ypos": 5,
-            "props": ["transition_metals"]
-          },
-          {
-            "number": 47,
-            "symbol": "Ag",
-            "name": "Silver",
-            "atomic_mass": 107.87,
-            "xpos": 11,
-            "ypos": 5,
-            "props": ["transition_metals"]
-          },
-          {
-            "number": 48,
-            "symbol": "Cd",
-            "name": "Cadmium",
-            "atomic_mass": 112.41,
-            "xpos": 12,
-            "ypos": 5,
-            "props": ["transition_metals"]
-          },
-          {
-            "number": 49,
-            "symbol": "In",
-            "name": "Indium",
-            "atomic_mass": 114.82,
-            "xpos": 13,
-            "ypos": 5,
-            "props": ["post-transition_metals"]
-          },
-          {
-            "number": 50,
-            "symbol": "Sn",
-            "name": "Tin",
-            "atomic_mass": 118.71,
-            "xpos": 14,
-            "ypos": 5,
-            "props": ["post-transition_metals"]
-          },
-          {
-            "number": 51,
-            "symbol": "Sb",
-            "name": "Antimony",
-            "atomic_mass": 121.76,
-            "xpos": 15,
-            "ypos": 5,
-            "props": ["metalloids"]
-          },
-          {
-            "number": 52,
-            "symbol": "Te",
-            "name": "Tellurium",
-            "atomic_mass": 127.6,
-            "xpos": 16,
-            "ypos": 5,
-            "props": ["metalloids"]
-          },
-          {
-            "number": 53,
-            "symbol": "I",
-            "name": "Iodine",
-            "atomic_mass": 126.90447,
-            "xpos": 17,
-            "ypos": 5,
-            "props": ["reactive_non-metals"]
-          },
-          {
-            "number": 54,
-            "symbol": "Xe",
-            "name": "Xenon",
-            "atomic_mass": 131.293,
-            "xpos": 18,
-            "ypos": 5,
-            "props": ["noble_gases"]
-          },
-          {
-            "number": 55,
-            "symbol": "Cs",
-            "name": "Caesium",
-            "atomic_mass": 132.90545,
-            "xpos": 1,
-            "ypos": 6,
-            "props": ["alkali_metals"]
-          },
-          {
-            "number": 56,
-            "symbol": "Ba",
-            "name": "Barium",
-            "atomic_mass": 137.327,
-            "xpos": 2,
-            "ypos": 6,
-            "props": ["alkaline_earth_metals"]
-          },
-          {
-            "number": 72,
-            "symbol": "Hf",
-            "name": "Hafnium",
-            "atomic_mass": 178.49,
-            "xpos": 4,
-            "ypos": 6,
-            "props": ["transition_metals"]
-          },
-          {
-            "number": 73,
-            "symbol": "Ta",
-            "name": "Tantalum",
-            "atomic_mass": 180.94788,
-            "xpos": 5,
-            "ypos": 6,
-            "props": ["transition_metals"]
-          },
-          {
-            "number": 74,
-            "symbol": "W",
-            "name": "Tungsten",
-            "atomic_mass": 183.84,
-            "xpos": 6,
-            "ypos": 6,
-            "props": ["transition_metals"]
-          },
-          {
-            "number": 75,
-            "symbol": "Re",
-            "name": "Rhenium",
-            "atomic_mass": 186.207,
-            "xpos": 7,
-            "ypos": 6,
-            "props": ["transition_metals"]
-          },
-          {
-            "number": 76,
-            "symbol": "Os",
-            "name": "Osmium",
-            "atomic_mass": 190.23,
-            "xpos": 8,
-            "ypos": 6,
-            "props": ["transition_metals"]
-          },
-          {
-            "number": 77,
-            "symbol": "Ir",
-            "name": "Iridium",
-            "atomic_mass": 192.217,
-            "xpos": 9,
-            "ypos": 6,
-            "props": ["transition_metals"]
-          },
-          {
-            "number": 78,
-            "symbol": "Pt",
-            "name": "Platinum",
-            "atomic_mass": 195.084,
-            "xpos": 10,
-            "ypos": 6,
-            "props": ["transition_metals"]
-          },
-          {
-            "number": 79,
-            "symbol": "Au",
-            "name": "Gold",
-            "atomic_mass": 196.966569,
-            "xpos": 11,
-            "ypos": 6,
-            "props": ["transition_metals"]
-          },
-          {
-            "number": 80,
-            "symbol": "Hg",
-            "name": "Mercury",
-            "atomic_mass": 200.59,
-            "xpos": 12,
-            "ypos": 6,
-            "props": ["transition_metals"]
-          },
-          {
-            "number": 81,
-            "symbol": "Tl",
-            "name": "Thallium",
-            "atomic_mass": 204.38,
-            "xpos": 13,
-            "ypos": 6,
-            "props": ["post-transition_metals"]
-          },
-          {
-            "number": 82,
-            "symbol": "Pb",
-            "name": "Lead",
-            "atomic_mass": 207.2,
-            "xpos": 14,
-            "ypos": 6,
-            "props": ["post-transition_metals"]
-          },
-          {
-            "number": 83,
-            "symbol": "Bi",
-            "name": "Bismuth",
-            "atomic_mass": 208.9804,
-            "xpos": 15,
-            "ypos": 6,
-            "props": ["post-transition_metals"]
-          },
-          {
-            "number": 84,
-            "symbol": "Po",
-            "name": "Polonium",
-            "atomic_mass": 209,
-            "xpos": 16,
-            "ypos": 6,
-            "props": ["post-transition_metals"]
-          },
-          {
-            "number": 85,
-            "symbol": "At",
-            "name": "Astatine",
-            "atomic_mass": 210,
-            "xpos": 17,
-            "ypos": 6,
-            "props": ["post-transition_metals"]
-          },
-          {
-            "number": 86,
-            "symbol": "Rn",
-            "name": "Radon",
-            "atomic_mass": 222,
-            "xpos": 18,
-            "ypos": 6,
-            "props": ["noble_gases"]
-          },
-          {
-            "number": 87,
-            "symbol": "Fr",
-            "name": "Francium",
-            "atomic_mass": 223,
-            "xpos": 1,
-            "ypos": 7,
-            "props": ["alkali_metals"]
-          },
-          {
-            "number": 88,
-            "symbol": "Ra",
-            "name": "Radium",
-            "atomic_mass": 226,
-            "xpos": 2,
-            "ypos": 7,
-            "props": ["alkaline_earth_metals"]
-          },
-          {
-            "number": 104,
-            "symbol": "Rf",
-            "name": "Rutherfordium",
-            "atomic_mass": 267,
-            "xpos": 4,
-            "ypos": 7,
-            "props": ["transition_metals"]
-          },
-          {
-            "number": 105,
-            "symbol": "Db",
-            "name": "Dubnium",
-            "atomic_mass": 268,
-            "xpos": 5,
-            "ypos": 7,
-            "props": ["transition_metals"]
-          },
-          {
-            "number": 106,
-            "symbol": "Sg",
-            "name": "Seaborgium",
-            "atomic_mass": 271,
-            "xpos": 6,
-            "ypos": 7,
-            "props": ["transition_metals"]
-          },
-          {
-            "number": 107,
-            "symbol": "Bh",
-            "name": "Bohrium",
-            "atomic_mass": 270,
-            "xpos": 7,
-            "ypos": 7,
-            "props": ["transition_metals"]
-          },
-          {
-            "number": 108,
-            "symbol": "Hs",
-            "name": "Hassium",
-            "atomic_mass": 277,
-            "xpos": 8,
-            "ypos": 7,
-            "props": ["transition_metals"]
-          },
-          {
-            "number": 109,
-            "symbol": "Mt",
-            "name": "Meitnerium",
-            "atomic_mass": 278,
-            "xpos": 9,
-            "ypos": 7,
-            "props": ["unknown_properties"]
-          },
-          {
-            "number": 110,
-            "symbol": "Ds",
-            "name": "Darmstadtium",
-            "atomic_mass": 281,
-            "xpos": 10,
-            "ypos": 7,
-            "props": ["unknown_properties"]
-          },
-          {
-            "number": 111,
-            "symbol": "Rg",
-            "name": "Roentgenium",
-            "atomic_mass": 282,
-            "xpos": 11,
-            "ypos": 7,
-            "props": ["unknown_properties"]
-          },
-          {
-            "number": 112,
-            "symbol": "Cn",
-            "name": "Copernicium",
-            "atomic_mass": 285,
-            "xpos": 12,
-            "ypos": 7,
-            "props": ["unknown_properties"]
-          },
-          {
-            "number": 113,
-            "symbol": "Nh",
-            "name": "Nihonium",
-            "atomic_mass": 286,
-            "xpos": 13,
-            "ypos": 7,
-            "props": ["unknown_properties"]
-          },
-          {
-            "number": 114,
-            "symbol": "Fl",
-            "name": "Flerovium",
-            "atomic_mass": 289,
-            "xpos": 14,
-            "ypos": 7,
-            "props": ["unknown_properties"]
-          },
-          {
-            "number": 115,
-            "symbol": "Mc",
-            "name": "Moscovium",
-            "atomic_mass": 290,
-            "xpos": 15,
-            "ypos": 7,
-            "props": ["unknown_properties"]
-          },
-          {
-            "number": 116,
-            "symbol": "Lv",
-            "name": "Livermorium",
-            "atomic_mass": 293,
-            "xpos": 16,
-            "ypos": 7,
-            "props": ["unknown_properties"]
-          },
-          {
-            "number": 117,
-            "symbol": "Ts",
-            "name": "Tennessine",
-            "atomic_mass": 294,
-            "xpos": 17,
-            "ypos": 7,
-            "props": ["unknown_properties"]
-          },
-          {
-            "number": 118,
-            "symbol": "Og",
-            "name": "Oganesson",
-            "atomic_mass": 294,
-            "xpos": 18,
-            "ypos": 7,
-            "props": ["unknown_properties"]
-          },
-          {
-            "number": 119,
-            "symbol": "Uue",
-            "name": "Ununennium",
-            "atomic_mass": 315,
-            "xpos": 1,
-            "ypos": 8,
-            "props": ["unknown_properties"]
-          },
-          {
-            "number": 57,
-            "symbol": "La",
-            "name": "Lanthanum",
-            "atomic_mass": 138.90547,
-            "xpos": 3,
-            "ypos": 6,
-            "props": ["lanthanides"]
-          },
-          {
-            "number": 58,
-            "symbol": "Ce",
-            "name": "Cerium",
-            "atomic_mass": 140.116,
-            "xpos": 4,
-            "ypos": 9,
-            "props": ["lanthanides"]
-          },
-          {
-            "number": 59,
-            "symbol": "Pr",
-            "name": "Praseodymium",
-            "atomic_mass": 140.90766,
-            "xpos": 5,
-            "ypos": 9,
-            "props": ["lanthanides"]
-          },
-          {
-            "number": 60,
-            "symbol": "Nd",
-            "name": "Neodymium",
-            "atomic_mass": 144.242,
-            "xpos": 6,
-            "ypos": 9,
-            "props": ["lanthanides"]
-          },
-          {
-            "number": 61,
-            "symbol": "Pm",
-            "name": "Promethium",
-            "atomic_mass": 145,
-            "xpos": 7,
-            "ypos": 9,
-            "props": ["lanthanides"]
-          },
-          {
-            "number": 62,
-            "symbol": "Sm",
-            "name": "Samarium",
-            "atomic_mass": 150.36,
-            "xpos": 8,
-            "ypos": 9,
-            "props": ["lanthanides"]
-          },
-          {
-            "number": 63,
-            "symbol": "Eu",
-            "name": "Europium",
-            "atomic_mass": 151.964,
-            "xpos": 9,
-            "ypos": 9,
-            "props": ["lanthanides"]
-          },
-          {
-            "number": 64,
-            "symbol": "Gd",
-            "name": "Gadolinium",
-            "atomic_mass": 157.25,
-            "xpos": 10,
-            "ypos": 9,
-            "props": ["lanthanides"]
-          },
-          {
-            "number": 65,
-            "symbol": "Tb",
-            "name": "Terbium",
-            "atomic_mass": 158.92535,
-            "xpos": 11,
-            "ypos": 9,
-            "props": ["lanthanides"]
-          },
-          {
-            "number": 66,
-            "symbol": "Dy",
-            "name": "Dysprosium",
-            "atomic_mass": 162.5,
-            "xpos": 12,
-            "ypos": 9,
-            "props": ["lanthanides"]
-          },
-          {
-            "number": 67,
-            "symbol": "Ho",
-            "name": "Holmium",
-            "atomic_mass": 164.93033,
-            "xpos": 13,
-            "ypos": 9,
-            "props": ["lanthanides"]
-          },
-          {
-            "number": 68,
-            "symbol": "Er",
-            "name": "Erbium",
-            "atomic_mass": 167.259,
-            "xpos": 14,
-            "ypos": 9,
-            "props": ["lanthanides"]
-          },
-          {
-            "number": 69,
-            "symbol": "Tm",
-            "name": "Thulium",
-            "atomic_mass": 168.93422,
-            "xpos": 15,
-            "ypos": 9,
-            "props": ["lanthanides"]
-          },
-          {
-            "number": 70,
-            "symbol": "Yb",
-            "name": "Ytterbium",
-            "atomic_mass": 173.04,
-            "xpos": 16,
-            "ypos": 9,
-            "props": ["lanthanides"]
-          },
-          {
-            "number": 71,
-            "symbol": "Lu",
-            "name": "Lutetium",
-            "atomic_mass": 174.9668,
-            "xpos": 17,
-            "ypos": 9,
-            "props": ["lanthanides"]
-          },
-          {
-            "number": 89,
-            "symbol": "Ac",
-            "name": "Actinium",
-            "atomic_mass": 227,
-            "xpos": 3,
-            "ypos": 7,
-            "props": ["actinides"]
-          },
-          {
-            "number": 90,
-            "symbol": "Th",
-            "name": "Thorium",
-            "atomic_mass": 232.03806,
-            "xpos": 4,
-            "ypos": 10,
-            "props": ["actinides"]
-          },
-          {
-            "number": 91,
-            "symbol": "Pa",
-            "name": "Protactinium",
-            "atomic_mass": 231.04,
-            "xpos": 5,
-            "ypos": 10,
-            "props": ["actinides"]
-          },
-          {
-            "number": 92,
-            "symbol": "U",
-            "name": "Uranium",
-            "atomic_mass": 238.02891,
-            "xpos": 6,
-            "ypos": 10,
-            "props": ["actinides"]
-          },
-          {
-            "number": 93,
-            "symbol": "Np",
-            "name": "Neptunium",
-            "atomic_mass": 237,
-            "xpos": 7,
-            "ypos": 10,
-            "props": ["actinides"]
-          },
-          {
-            "number": 94,
-            "symbol": "Pu",
-            "name": "Plutonium",
-            "atomic_mass": 244,
-            "xpos": 8,
-            "ypos": 10,
-            "props": ["actinides"]
-          },
-          {
-            "number": 95,
-            "symbol": "Am",
-            "name": "Americium",
-            "atomic_mass": 243,
-            "xpos": 9,
-            "ypos": 10,
-            "props": ["actinides"]
-          },
-          {
-            "number": 96,
-            "symbol": "Cm",
-            "name": "Curium",
-            "atomic_mass": 247,
-            "xpos": 10,
-            "ypos": 10,
-            "props": ["actinides"]
-          },
-          {
-            "number": 97,
-            "symbol": "Bk",
-            "name": "Berkelium",
-            "atomic_mass": 247,
-            "xpos": 11,
-            "ypos": 10,
-            "props": ["actinides"]
-          },
-          {
-            "number": 98,
-            "symbol": "Cf",
-            "name": "Californium",
-            "atomic_mass": 251,
-            "xpos": 12,
-            "ypos": 10,
-            "props": ["actinides"]
-          },
-          {
-            "number": 99,
-            "symbol": "Es",
-            "name": "Einsteinium",
-            "atomic_mass": 252,
-            "xpos": 13,
-            "ypos": 10,
-            "props": ["actinides"]
-          },
-          {
-            "number": 100,
-            "symbol": "Fm",
-            "name": "Fermium",
-            "atomic_mass": 257,
-            "xpos": 14,
-            "ypos": 10,
-            "props": ["actinides"]
-          },
-          {
-            "number": 101,
-            "symbol": "Md",
-            "name": "Mendelevium",
-            "atomic_mass": 258,
-            "xpos": 15,
-            "ypos": 10,
-            "props": ["actinides"]
-          },
-          {
-            "number": 102,
-            "symbol": "No",
-            "name": "Nobelium",
-            "atomic_mass": 259,
-            "xpos": 16,
-            "ypos": 10,
-            "props": ["actinides"]
-          },
-          {
-            "number": 103,
-            "symbol": "Lr",
-            "name": "Lawrencium",
-            "atomic_mass": 262,
-            "xpos": 17,
-            "ypos": 10,
-            "props": ["actinides"]
-          }
-        ]
-      }
-    </script>
+    </header>
 
-    <script>
-      var data = {};
-      // try {
-      console.log(document.getElementById("elementData").textContent);
-      data = JSON.parse(document.getElementById("elementData").textContent);
-      // } catch (e) {
-      // console.log("err: ", e);
-      // }
+    <main class="page-main">
+      <section class="controls" aria-label="Search and filter elements">
+        <div class="search-wrap">
+          <label class="visually-hidden" for="element-search">
+            Search elements by name, symbol, or atomic number
+          </label>
+          <svg
+            class="search-icon"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            id="element-search"
+            class="search-input"
+            type="search"
+            placeholder="Search by name, symbol, or atomic number…"
+            autocomplete="off"
+          />
+          <button
+            id="clear-filters"
+            class="clear-btn"
+            type="button"
+            hidden
+          >
+            Reset
+          </button>
+        </div>
+        <div id="match-status" class="match-status" aria-live="polite"></div>
 
-      var active = undefined;
-      const elements = data.elements;
-      const table = document.getElementById("periodicTable");
-      // Create a cell for each element with the specified row (ypos) and column (xpos)
-      elements?.forEach((element) => {
-        const cell = document.createElement("div");
-        let classes = element.props ? element.props : [];
-        classes.push("element");
-        cell.classList.add(...classes);
-        cell.setAttribute("id", element.number);
-        // Place the element at the correct row & column in the grid
-        cell.style.gridColumnStart = element.xpos;
-        cell.style.gridRowStart = element.ypos;
+        <div
+          id="category-legend"
+          class="legend"
+          role="group"
+          aria-label="Filter by element category"
+        ></div>
+      </section>
 
-        // Add the element details
-        cell.innerHTML = `
-        <div class="atomic-number">${element.number}</div>
-        <div class="symbol">${element.symbol}</div>
-        <div class="name">${element.name}</div>
-        <div class="atomic-mass">${element.atomic_mass}</div>
-      `;
-        cell.addEventListener("click", handleClick);
-        table.appendChild(cell);
-      });
-      const info = document.createElement("div");
-      info.classList.add("info");
-      info.style.gridColumnStart = 3;
-      info.style.gridRowStart = 2;
-      info.style.gridColumnEnd = "span 10";
-      info.style.gridRowEnd = "span 2";
-      table.appendChild(info);
-      function handleClick(e) {
-        const atomicNumber = parseInt(e.currentTarget.id);
-        let elemntInfo = getInfo(atomicNumber ? atomicNumber : -1);
-        console.log(info, elemntInfo, atomicNumber);
-        if (active) {
-          active.classList.remove("active");
-        }
-        active = e.currentTarget;
-        active.classList.add("active");
-        showInfo(elemntInfo, info);
-      }
-      function showInfo(element, card) {
-        // Left Section
-        const leftDiv = document.createElement("div");
-        leftDiv.classList.add("left");
-        leftDiv.style.backgroundImage = `url(${element.image.url})`;
-        const symbolDiv = document.createElement("div");
-        symbolDiv.classList.add("card-symbol");
-        symbolDiv.id = "symbol";
-        // symbolDiv.style.backgroundColor = "#4dc2ff";
-        symbolDiv.style.color = "black";
-        symbolDiv.textContent = element.symbol;
+      <section class="table-section" aria-label="Periodic table grid">
+        <div class="table-scroll">
+          <div id="periodic-table" class="periodic-table"></div>
+        </div>
+        <p class="scroll-hint">
+          Tip: Scroll horizontally on narrow screens. Use Tab and arrow keys to navigate elements.
+        </p>
+      </section>
 
-        const elementName = document.createElement("div");
-        elementName.classList.add("element-name");
-        elementName.textContent = element.name;
+      <section
+        id="element-details"
+        class="details-panel"
+        aria-live="polite"
+        aria-label="Selected element details"
+      >
+        <div class="details-header">
+          <div class="details-title-group">
+            <div id="detail-badge" class="detail-badge"></div>
+            <div>
+              <h2 id="detail-name" class="detail-name"></h2>
+              <div id="detail-tags" class="detail-tags"></div>
+            </div>
+          </div>
+          <div class="details-nav">
+            <button
+              id="prev-element"
+              class="nav-btn"
+              type="button"
+              aria-label="Previous element"
+            >
+              &larr; Prev
+            </button>
+            <button
+              id="next-element"
+              class="nav-btn"
+              type="button"
+              aria-label="Next element"
+            >
+              Next &rarr;
+            </button>
+          </div>
+        </div>
 
-        leftDiv.appendChild(symbolDiv);
-        leftDiv.appendChild(elementName);
+        <div class="details-body">
+          <div class="details-visuals">
+            <figure class="visual-card">
+              <div class="visual-media">
+                <img id="detail-image" class="detail-image" src="" alt="" />
+                <div id="detail-image-fallback" class="visual-fallback" hidden>
+                  Image unavailable
+                </div>
+              </div>
+              <figcaption id="detail-image-caption" class="visual-caption"></figcaption>
+            </figure>
 
-        // Middle Section
-        const middleDiv = document.createElement("div");
-        middleDiv.classList.add("middle");
+            <figure class="visual-card">
+              <div class="visual-media visual-media-dark">
+                <model-viewer
+                  id="detail-model"
+                  class="detail-model"
+                  src=""
+                  alt=""
+                  shadow-intensity="1"
+                  auto-rotate
+                  camera-controls
+                  touch-action="pan-y"
+                  field-of-view="24deg"
+                  camera-orbit="0deg 55deg 1.5m"
+                ></model-viewer>
+                <div id="detail-model-fallback" class="visual-fallback visual-fallback-dark" hidden>
+                  3D model unavailable
+                </div>
+              </div>
+              <figcaption class="visual-caption">
+                Interactive 3D Bohr model (drag to rotate)
+              </figcaption>
+            </figure>
+          </div>
 
-        const infoColumns = document.createElement("div");
-        infoColumns.classList.add("info-columns");
+          <div class="details-content">
+            <p id="detail-summary" class="detail-summary"></p>
+            <div id="detail-properties" class="property-groups"></div>
+            <div class="detail-footer">
+              <a
+                id="detail-source"
+                class="source-link"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Read more on Wikipedia &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
 
-        const columnData = [
-          [
-            // { id: "name", text: `${element.name} (${element.symbol})` },
-            { id: "atomicNumber", text: `Atomic Number: ${element.number}` },
-            { id: "category", text: `Category: ${element.category}` },
-            { id: "phase", text: `Phase: ${element.phase}` },
-            { id: "density", text: `Density: ${element.density} g/L` },
-            { id: "boilingPoint", text: `Boiling Point: ${element.boil} K` },
-          ],
-          [
-            { id: "meltingPoint", text: `Melting Point: ${element.melt} K` },
-            {
-              id: "electronConfig",
-              text: `Electron Configuration: ${element.electron_configuration_semantic}`,
-            },
-            {
-              id: "electronegativity",
-              text: `Electronegativity: ${element.electronegativity_pauling}`,
-            },
-            {
-              id: "molarHeat",
-              text: `Molar Heat: ${element.molar_heat} J/mol·K`,
-            },
-          ],
-          [
-            {
-              id: "discoveredBy",
-              text: `Discovered By: ${element.discovered_by || "Unknown"}`,
-            },
-            {
-              id: "namedBy",
-              text: `Named By: ${element.named_by || "Unknown"}`,
-            },
-            {
-              id: "ionizationEnergy",
-              text: `Ionization Energy: ${element.ionization_energies[0]} kJ/mol`,
-            },
-            { id: "shells", text: `Shells: ${element.shells.join(", ")}` },
-          ],
-        ];
-
-        columnData.forEach((columnItems) => {
-          const column = document.createElement("div");
-          column.classList.add("column");
-          columnItems.forEach((item) => {
-            const div = document.createElement("div");
-            div.id = item.id;
-            div.textContent = item.text;
-            column.appendChild(div);
-          });
-          infoColumns.appendChild(column);
-        });
-
-        middleDiv.appendChild(infoColumns);
-
-        const summaryDiv = document.createElement("div");
-        summaryDiv.classList.add("summary");
-        summaryDiv.id = "summary";
-        summaryDiv.textContent = element.summary;
-        middleDiv.appendChild(summaryDiv);
-
-        // Right Section
-        const rightDiv = document.createElement("div");
-        rightDiv.classList.add("right");
-
-        const bohrModel = document.createElement("model-viewer");
-        bohrModel.classList.add("bohr-model");
-        bohrModel.id = "bohrModel";
-        bohrModel.src = element.bohr_model_3d;
-        bohrModel.alt = "Bohr Model 3D";
-        bohrModel.setAttribute("auto-rotate", "");
-        bohrModel.setAttribute("camera-controls", "");
-        bohrModel.setAttribute("camera-orbit", "0deg 50deg 1.5m"); // Zoomed in
-        bohrModel.setAttribute("field-of-view", "20deg"); // Adjust zoom perspective
-
-        rightDiv.appendChild(bohrModel);
-        // Rotate Manually
-
-        // Append all sections to element card
-        card.innerHTML = "";
-        card.appendChild(leftDiv);
-        card.appendChild(middleDiv);
-        card.appendChild(rightDiv);
-        showDetails(element);
-      }
-
-      function showDetails(element) {
-        console.log(element);
-        // name
-        document.querySelector(".details").classList.remove("h");
-        document.querySelector(
-          ".d-name"
-        ).innerText = `${element.name} (${element.symbol})`;
-        //image
-        document.getElementById("d-image").src = element.image.url;
-        document.getElementById("d-model").src = element.bohr_model_3d;
-
-        // info
-        const columnData = [
-          {
-            id: "atomicNumber",
-            text: `<b> Atomic Number:</b> ${element.number}`,
-          },
-          { id: "category", text: `<b> Category:</b> ${element.category}` },
-          { id: "block", text: `<b> Block:</b> ${element.block}` },
-          {
-            id: "appearance",
-            text: `<b> Appearance:</b> ${element.appearance}`,
-          },
-          { id: "phase", text: `<b> Phase:</b> ${element.phase}` },
-          { id: "density", text: `<b> Density:</b> ${element.density} g/L` },
-          {
-            id: "boilingPoint",
-            text: `<b> Boiling Point:</b> ${element.boil} K`,
-          },
-          {
-            id: "meltingPoint",
-            text: `<b> Melting Point:</b> ${element.melt} K`,
-          },
-          {
-            id: "electronConfig",
-            text: `<b> Electron Configuration:</b> ${element.electron_configuration_semantic}`,
-          },
-          {
-            id: "electronegativity",
-            text: `<b> Electronegativity:</b> ${element.electronegativity_pauling}`,
-          },
-          {
-            id: "molarHeat",
-            text: `<b> Molar Heat:</b> ${element.molar_heat} J/mol·K`,
-          },
-          {
-            id: "discoveredBy",
-            text: `<b> Discovered By:</b> ${
-              element.discovered_by || "Unknown"
-            }`,
-          },
-          {
-            id: "namedBy",
-            text: `<b> Named By:</b> ${element.named_by || "Unknown"}`,
-          },
-          {
-            id: "ionizationEnergy",
-            text: `<b> Ionization Energy:</b> ${element.ionization_energies[0]} kJ/mol`,
-          },
-          {
-            id: "electron_affinity",
-            text: `<b> Electron Affinity:</b> ${element.electron_affinity}`,
-          },
-          {
-            id: "group",
-            text: `<b> Group:</b> ${element.group}`,
-          },
-          {
-            id: "electron_configuration",
-            text: `<b> Electron Configuration:</b> ${element.electron_configuration
-              .split(" ")
-              .join(", ")}`,
-          },
-          {
-            id: "shells",
-            text: `<b> Shells:</b> ${element.shells.join(", ")}`,
-          },
-          { id: "summary", text: `<b> Summary:</b> ${element.summary}` },
-          {
-            id: "source",
-            text: `${element.source}`,
-          },
-        ];
-        const infoDiv = document.querySelector(".d-info");
-        infoDiv.innerHTML = "";
-        columnData.forEach((item) => {
-          const div = document.createElement("div");
-          div.classList.add("d-info-e");
-          div.id = item.id;
-          if (item.id == "source") {
-            div.innerHTML = `<b>Source: </b><a href="${item.text}" target="blank">Wikipedia</a>`;
-          } else {
-            div.innerHTML = item.text;
-          }
-          // div.textContent = item.text;
-          infoDiv.appendChild(div);
-        });
-      }
-
-      // const bohrModel = document.getElementById("bohrModel");
-      // let angle = 0;
-      // function rotateModel() {
-      //   angle += 1;
-      //   if (bohrModel) {
-      //     const bohrModel = document.getElementById("bohrModel");
-      //     let angle = 0;
-      //   }
-      //   requestAnimationFrame(rotateModel);
-      // }
-      // rotateModel();
-    </script>
+    <script src="./db.js"></script>
+    <script src="./app.js"></script>
   </body>
 </html>
