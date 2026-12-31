@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Interactive Periodic Table — Standard Layout</title>
+    <title>Interactive Periodic Table — Standard &amp; Wide Layout</title>
     <meta
       name="description"
-      content="An interactive standard-layout periodic table with all 119 elements, search, category filtering, chemical properties, element photography, and 3D Bohr models."
+      content="An interactive periodic table with 119 elements, temperature phase slider, property heatmaps, 18/32-column layouts, 2D/3D Bohr models, ionization energy charts, element comparison, and quiz mode."
     />
     <link
       rel="icon"
@@ -19,6 +19,25 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem("pt-theme");
+          const prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const theme =
+            saved === "dark" || saved === "light"
+              ? saved
+              : prefersDark
+              ? "dark"
+              : "light";
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
     <script
       type="module"
       src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"
@@ -31,82 +50,270 @@
         <div class="title-group">
           <h1 class="site-title">Periodic Table</h1>
           <p class="site-subtitle">
-            Standard 18-column layout &middot; 118 confirmed elements + Uue (119)
+            118 confirmed elements + Uue (119)
           </p>
         </div>
-        <p class="credits">
-          By
-          <a
-            href="https://github.com/ankursingh0313"
-            target="_blank"
-            rel="noopener noreferrer"
-            >@ankursingh0313</a
+
+        <div class="header-actions">
+          <button
+            id="open-compare"
+            class="header-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="compare-panel"
           >
-          &amp;
-          <a
-            href="https://github.com/aman-SINGH7999"
-            target="_blank"
-            rel="noopener noreferrer"
-            >@aman-SINGH7999</a
+            Compare
+            <span id="compare-count" class="count-pill" hidden>0</span>
+          </button>
+          <button id="open-quiz" class="header-btn" type="button">
+            Quiz
+          </button>
+          <button
+            id="theme-toggle"
+            class="header-btn icon-btn"
+            type="button"
+            aria-label="Toggle color theme"
+            title="Toggle light/dark theme"
           >
-        </p>
+            <svg
+              id="theme-icon-moon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg
+              id="theme-icon-sun"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              hidden
+            >
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+          <p class="credits">
+            <a
+              href="https://github.com/ankursingh0313"
+              target="_blank"
+              rel="noopener noreferrer"
+              >@ankursingh0313</a
+            >
+            &amp;
+            <a
+              href="https://github.com/aman-SINGH7999"
+              target="_blank"
+              rel="noopener noreferrer"
+              >@aman-SINGH7999</a
+            >
+          </p>
+        </div>
       </div>
     </header>
 
     <main class="page-main">
-      <section class="controls" aria-label="Search and filter elements">
-        <div class="search-wrap">
-          <label class="visually-hidden" for="element-search">
-            Search elements by name, symbol, or atomic number
-          </label>
-          <svg
-            class="search-icon"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
+      <section class="controls" aria-label="Search, view options, and filters">
+        <div class="toolbar-row">
+          <div class="search-wrap">
+            <label class="visually-hidden" for="element-search">
+              Search elements by name, symbol, or atomic number
+            </label>
+            <svg
+              class="search-icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              id="element-search"
+              class="search-input"
+              type="search"
+              placeholder="Search name, symbol, or number…"
+              autocomplete="off"
+            />
+            <button id="clear-filters" class="clear-btn" type="button" hidden>
+              Reset
+            </button>
+          </div>
+
+          <div class="toolbar-controls">
+            <label class="select-group">
+              <span class="control-label">Color by</span>
+              <select id="color-mode" class="control-select">
+                <option value="category">Category</option>
+                <option value="phase">Phase at temp</option>
+                <option value="block">Block (s/p/d/f)</option>
+                <option value="electronegativity_pauling">Electronegativity</option>
+                <option value="atomic_mass">Atomic mass</option>
+                <option value="melt">Melting point</option>
+                <option value="boil">Boiling point</option>
+                <option value="ionization_energy">1st ionization energy</option>
+                <option value="density">Density</option>
+                <option value="electron_affinity">Electron affinity</option>
+                <option value="cpk">CPK color</option>
+              </select>
+            </label>
+
+            <div class="segmented" role="group" aria-label="Table layout">
+              <button
+                id="layout-standard"
+                class="seg-btn"
+                type="button"
+                aria-pressed="true"
+                data-layout="standard"
+              >
+                18-col
+              </button>
+              <button
+                id="layout-wide"
+                class="seg-btn"
+                type="button"
+                aria-pressed="false"
+                data-layout="wide"
+              >
+                32-col
+              </button>
+            </div>
+
+            <div class="segmented" role="group" aria-label="Temperature unit">
+              <button
+                class="seg-btn unit-btn"
+                type="button"
+                aria-pressed="true"
+                data-unit="K"
+              >
+                K
+              </button>
+              <button
+                class="seg-btn unit-btn"
+                type="button"
+                aria-pressed="false"
+                data-unit="C"
+              >
+                °C
+              </button>
+              <button
+                class="seg-btn unit-btn"
+                type="button"
+                aria-pressed="false"
+                data-unit="F"
+              >
+                °F
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="temp-row">
+          <div class="temp-label-group">
+            <label for="temp-slider" class="control-label">Temperature</label>
+            <output id="temp-readout" class="temp-readout" for="temp-slider">
+              298 K
+            </output>
+            <span id="temp-secondary" class="temp-secondary">(25 °C / 77 °F)</span>
+          </div>
           <input
-            id="element-search"
-            class="search-input"
-            type="search"
-            placeholder="Search by name, symbol, or atomic number…"
-            autocomplete="off"
+            id="temp-slider"
+            class="temp-slider"
+            type="range"
+            min="0"
+            max="6500"
+            step="1"
+            value="298"
           />
-          <button
-            id="clear-filters"
-            class="clear-btn"
-            type="button"
-            hidden
-          >
-            Reset
+          <button id="temp-reset" class="mini-btn" type="button">
+            STP (298 K)
           </button>
         </div>
-        <div id="match-status" class="match-status" aria-live="polite"></div>
 
-        <div
-          id="category-legend"
-          class="legend"
-          role="group"
-          aria-label="Filter by element category"
-        ></div>
+        <div class="legend-row">
+          <div
+            id="dynamic-legend"
+            class="legend"
+            role="group"
+            aria-label="Legend and filter controls"
+          ></div>
+          <div id="match-status" class="match-status" aria-live="polite"></div>
+        </div>
       </section>
 
       <section class="table-section" aria-label="Periodic table grid">
-        <div class="table-scroll">
+        <div id="table-scroll" class="table-scroll">
           <div id="periodic-table" class="periodic-table"></div>
         </div>
         <p class="scroll-hint">
-          Tip: Scroll horizontally on narrow screens. Use Tab and arrow keys to navigate elements.
+          Tip: Scroll horizontally to view all columns. Use Tab and arrow keys (↑ ↓ ← →) to navigate elements.
         </p>
+      </section>
+
+      <section
+        id="compare-panel"
+        class="compare-panel"
+        aria-label="Side-by-side element comparison"
+        hidden
+      >
+        <div class="panel-header-row">
+          <h2 class="panel-title">Compare Elements</h2>
+          <div class="compare-header-actions">
+            <button id="compare-swap" class="mini-btn" type="button">
+              Swap
+            </button>
+            <button id="compare-clear" class="mini-btn" type="button">
+              Clear
+            </button>
+            <button
+              id="compare-close"
+              class="mini-btn"
+              type="button"
+              aria-label="Close compare panel"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+
+        <div class="compare-selectors">
+          <label class="select-group compare-select-label">
+            <span class="control-label">Element A</span>
+            <select id="compare-select-a" class="control-select"></select>
+          </label>
+          <label class="select-group compare-select-label">
+            <span class="control-label">Element B</span>
+            <select id="compare-select-b" class="control-select"></select>
+          </label>
+        </div>
+
+        <div id="compare-body" class="compare-body"></div>
       </section>
 
       <section
@@ -124,6 +331,14 @@
             </div>
           </div>
           <div class="details-nav">
+            <button
+              id="detail-compare-btn"
+              class="nav-btn"
+              type="button"
+              aria-pressed="false"
+            >
+              + Compare
+            </button>
             <button
               id="prev-element"
               class="nav-btn"
@@ -152,10 +367,34 @@
                   Image unavailable
                 </div>
               </div>
-              <figcaption id="detail-image-caption" class="visual-caption"></figcaption>
+              <figcaption class="visual-caption">
+                <span id="detail-image-caption" class="caption-title"></span>
+                <span id="detail-image-attribution" class="caption-credit"></span>
+              </figcaption>
             </figure>
 
             <figure class="visual-card">
+              <div class="visual-toolbar">
+                <span class="visual-toolbar-label">Atomic model</span>
+                <div class="segmented" role="group" aria-label="Model view">
+                  <button
+                    id="model-view-3d"
+                    class="seg-btn seg-btn-sm"
+                    type="button"
+                    aria-pressed="true"
+                  >
+                    3D
+                  </button>
+                  <button
+                    id="model-view-2d"
+                    class="seg-btn seg-btn-sm"
+                    type="button"
+                    aria-pressed="false"
+                  >
+                    2D Shells
+                  </button>
+                </div>
+              </div>
               <div class="visual-media visual-media-dark">
                 <model-viewer
                   id="detail-model"
@@ -169,11 +408,16 @@
                   field-of-view="24deg"
                   camera-orbit="0deg 55deg 1.5m"
                 ></model-viewer>
-                <div id="detail-model-fallback" class="visual-fallback visual-fallback-dark" hidden>
+                <div id="detail-bohr-svg" class="bohr-svg-host" hidden></div>
+                <div
+                  id="detail-model-fallback"
+                  class="visual-fallback visual-fallback-dark"
+                  hidden
+                >
                   3D model unavailable
                 </div>
               </div>
-              <figcaption class="visual-caption">
+              <figcaption id="detail-model-caption" class="visual-caption">
                 Interactive 3D Bohr model (drag to rotate)
               </figcaption>
             </figure>
@@ -182,6 +426,44 @@
           <div class="details-content">
             <p id="detail-summary" class="detail-summary"></p>
             <div id="detail-properties" class="property-groups"></div>
+
+            <section
+              id="ionization-chart-section"
+              class="chart-card"
+              aria-label="Successive ionization energies chart"
+              hidden
+            >
+              <div class="chart-header">
+                <div>
+                  <h3 class="property-group-title chart-title">
+                    Successive Ionization Energies
+                  </h3>
+                  <p id="ionization-chart-readout" class="chart-readout">
+                    Hover or focus a bar to inspect its value
+                  </p>
+                </div>
+                <div class="segmented" role="group" aria-label="Chart scale">
+                  <button
+                    id="ie-scale-linear"
+                    class="seg-btn seg-btn-sm"
+                    type="button"
+                    aria-pressed="false"
+                  >
+                    Linear
+                  </button>
+                  <button
+                    id="ie-scale-log"
+                    class="seg-btn seg-btn-sm"
+                    type="button"
+                    aria-pressed="true"
+                  >
+                    Log
+                  </button>
+                </div>
+              </div>
+              <div id="ionization-chart" class="ionization-chart"></div>
+            </section>
+
             <div class="detail-footer">
               <a
                 id="detail-source"
@@ -192,11 +474,79 @@
               >
                 Read more on Wikipedia &rarr;
               </a>
+              <a
+                id="detail-spectrum"
+                class="source-link"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                hidden
+              >
+                View emission spectrum &rarr;
+              </a>
             </div>
           </div>
         </div>
       </section>
     </main>
+
+    <dialog id="quiz-dialog" class="quiz-dialog" aria-labelledby="quiz-title">
+      <div class="quiz-header">
+        <div>
+          <h2 id="quiz-title" class="panel-title">Element Quiz</h2>
+          <p class="quiz-subtitle">Test your knowledge of the periodic table</p>
+        </div>
+        <button
+          id="quiz-close"
+          class="mini-btn"
+          type="button"
+          aria-label="Close quiz"
+        >
+          Close
+        </button>
+      </div>
+
+      <div class="quiz-controls">
+        <label class="select-group">
+          <span class="control-label">Mode</span>
+          <select id="quiz-mode" class="control-select">
+            <option value="symbol-to-name">Symbol &rarr; Name</option>
+            <option value="name-to-symbol">Name &rarr; Symbol</option>
+            <option value="number-to-name">Atomic # &rarr; Element</option>
+            <option value="guess-category">Element &rarr; Category</option>
+          </select>
+        </label>
+        <label class="select-group">
+          <span class="control-label">Scope</span>
+          <select id="quiz-scope" class="control-select"></select>
+        </label>
+      </div>
+
+      <div class="quiz-stats">
+        <span>Score: <strong id="quiz-score">0 / 0</strong></span>
+        <span>Streak: <strong id="quiz-streak">0</strong></span>
+      </div>
+
+      <div id="quiz-prompt-card" class="quiz-prompt-card">
+        <div id="quiz-prompt-badge" class="quiz-prompt-badge"></div>
+        <p id="quiz-prompt-text" class="quiz-prompt-text"></p>
+      </div>
+
+      <div id="quiz-options" class="quiz-options"></div>
+      <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+
+      <div class="quiz-footer">
+        <button id="quiz-inspect" class="mini-btn" type="button" hidden>
+          Inspect element
+        </button>
+        <button id="quiz-reset-stats" class="mini-btn" type="button">
+          Reset score
+        </button>
+        <button id="quiz-next" class="nav-btn primary-btn" type="button">
+          Next question &rarr;
+        </button>
+      </div>
+    </dialog>
 
     <script src="./db.js"></script>
     <script src="./app.js"></script>
